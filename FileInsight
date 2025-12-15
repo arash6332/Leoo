@@ -1,0 +1,30 @@
+# FileInsight - A simple file and folder analysis tool
+# Author: Your Name
+# Description: Calculate size, count files, and explore directories.
+
+import os
+
+def analyze_directory(path):
+    total_size = 0
+    total_files = 0
+    total_folders = 0
+
+    for root, dirs, files in os.walk(path):
+        total_folders += len(dirs)
+        total_files += len(files)
+        for file in files:
+            file_path = os.path.join(root, file)
+            if os.path.isfile(file_path):
+                total_size += os.path.getsize(file_path)
+
+    print(f"Directory: {path}")
+    print(f"Total folders: {total_folders}")
+    print(f"Total files: {total_files}")
+    print(f"Total size: {total_size / (1024*1024):.2f} MB")
+
+if __name__ == "__main__":
+    path = input("Enter the directory path to analyze: ")
+    if os.path.exists(path):
+        analyze_directory(path)
+    else:
+        print("The specified path does not exist.")
